@@ -1,0 +1,13 @@
+---
+description: City Arc Film V5 zero-cost media routing, 20s 33-shot curved bilingual subtitle & 6-gate QA rules
+alwaysApply: true
+---
+
+# City Arc Film V5 Workspace Rules
+
+1. **Zero-Cost Media Routing (`skills/zero-cost-media/SKILL.md`)**:
+   - Prefer subscription built-in image/video tools (Tier 1) or local ComfyUI (`COMFYUI_URL`, Tier 2).
+   - Never bypass `engine/zero_cost_media.py:check_paid_api_guard()` without explicit user approval.
+2. **V5 33-Shot Standard (`skills/city-arc-film/SKILL.md`)**:
+   - Enforce `>= 85%` bright daytime shots (`28/32`), pure blank sky across `Y = 0%..48%`, `44pt/17.5pt` curved bilingual subtitles on `s01`–`s31`, `split_spire=True` on centered towers, `vpush=0.035` on `s32`, and two-stage chord-locked outro (`f383..415` -> `f415..480`).
+   - Run `python templates/city_config_template.py --spec <spec>` before rendering, and require `6/6` Hard QA Gates (`qa_gates.json["all_pass"] == True`) plus visual inspection of `contact_sheet.jpg` and `key_transitions_strip.jpg`.

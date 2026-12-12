@@ -1,0 +1,20 @@
+{
+  "name": "city-arc-film",
+  "version": "1.0.0",
+  "description": "Standardized zero-cost workflow & multi-agent skill library for 20s 33-shot parabolic arc-locked city aesthetic films (V5).",
+  "license": "MIT",
+  "keywords": [
+    "city-arc-film",
+    "ai-video",
+    "comfyui",
+    "qwen-image",
+    "wan2.2",
+    "agent-skills",
+    "zero-cost-media"
+  ],
+  "skills": [
+    "./skills/city-arc-film",
+    "./skills/zero-cost-media",
+    "./skills/poetic-city-covers"
+  ]
+}

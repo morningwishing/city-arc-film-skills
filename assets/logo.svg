@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F3EA"/>
+      <stop offset="65%" stop-color="#E4EFEF"/>
+      <stop offset="100%" stop-color="#CFE2E2"/>
+    </linearGradient>
+    <linearGradient id="jadePeak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#256D68"/>
+      <stop offset="55%" stop-color="#194B4E"/>
+      <stop offset="100%" stop-color="#112F38"/>
+    </linearGradient>
+    <linearGradient id="goldArc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C8933A" stop-opacity="0.25"/>
+      <stop offset="25%" stop-color="#D49B38" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#E6B24C" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#D49B38" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#C8933A" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <!-- 10% empty outer margin (26px) for crisp rendering on light & dark themes -->
+  <rect x="26" y="26" width="204" height="204" rx="44" fill="url(#skyBg)" stroke="#1E3A40" stroke-width="4"/>
+  <!-- Upper subtle sun disk -->
+  <circle cx="128" cy="84" r="18" fill="#F2D79B" opacity="0.65"/>
+  <!-- Lower-half convex parabolic mountain & water silhouette -->
+  <path d="M 30 176 Q 128 106 226 176 L 226 186 Q 226 226 186 226 L 70 226 Q 30 226 30 186 Z" fill="url(#jadePeak)"/>
+  <!-- Mist reflection ripple lines -->
+  <path d="M 64 196 Q 128 186 192 196" fill="none" stroke="#9FD0CC" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  <path d="M 88 210 Q 128 204 168 210" fill="none" stroke="#9FD0CC" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <!-- Signature Y=50.5% golden parabolic arc lock curve -->
+  <path d="M 40 162 Q 128 96 216 162" fill="none" stroke="url(#goldArc)" stroke-width="7" stroke-linecap="round"/>
+  <!-- Crest lock dot -->
+  <circle cx="128" cy="129" r="6" fill="#C63024" stroke="#FAF5EA" stroke-width="2.5"/>
+  <!-- Classical cinnabar vermilion seal stamp (top-right) -->
+  <rect x="176" y="50" width="26" height="36" rx="4" fill="#C63024"/>
+  <rect x="179" y="53" width="20" height="30" rx="2.5" fill="none" stroke="#FAF3E6" stroke-width="1.5"/>
+  <line x1="184" y1="62" x2="194" y2="62" stroke="#FAF3E6" stroke-width="2" stroke-linecap="round"/>
+  <line x1="189" y1="58" x2="189" y2="78" stroke="#FAF3E6" stroke-width="2" stroke-linecap="round"/>
+  <line x1="184" y1="73" x2="194" y2="73" stroke="#FAF3E6" stroke-width="2" stroke-linecap="round"/>
+</svg>

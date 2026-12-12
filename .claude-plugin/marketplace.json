@@ -1,0 +1,16 @@
+{
+  "name": "city-arc-film-skills",
+  "owner": {
+    "name": "city-arc-film-skills contributors"
+  },
+  "metadata": {
+    "description": "Zero-cost 20s 33-shot parabolic arc-locked city film workflow & multi-agent skill library (Antigravity / Claude Code / Codex / Cursor / ComfyUI)."
+  },
+  "plugins": [
+    {
+      "name": "city-arc-film",
+      "source": "./",
+      "description": "End-to-end 20s 33-shot parabolic arc-locked city film production skills, ComfyUI API workflows, CIE-Lab arc lock engine, 6-gate QA auditor, and bright poetic cover generator."
+    }
+  ]
+}

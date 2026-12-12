@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "city-arc-film-skills"
+version = "1.0.0"
+description = "Standardized zero-cost workflow and multi-agent skill library for 20s 33-shot parabolic arc-locked city films (V5)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "pillow>=10.0.0",
+    "numpy>=1.24.0",
+    "opencv-python>=4.8.0",
+]
+
+[project.scripts]
+city-arc-pipeline = "scripts.run_city_pipeline:main"
+city-arc-bootstrap = "scripts.bootstrap_assets:main"
+city-arc-engine = "engine.series_batch_engine:main"
+city-arc-covers = "engine.build_unified_poetic_covers:main"
+city-arc-media = "engine.zero_cost_media:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["engine*", "scripts*", "templates*", "examples*"]

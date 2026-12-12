@@ -1,0 +1,78 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "qwen_image_2.1_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "qwen_image",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "TextEncodeQwenImage21",
+    "inputs": {
+      "clip": ["2", 0],
+      "vae": ["3", 0],
+      "prompt": "16:9横幅明亮晴空晨曦唯美风景电影画面，展现中国古都标志性飞檐楼阁与碧水倒影，整体画面明快清雅、通透明亮（暖玉晴空、淡天青、碧玉翠水与暖金晨光），画面上方42%区域必须是绝对干净明亮、无杂乱浓云、无树枝遮挡的浅暖白至淡天青晴朗晨空留白，主体最高屋脊严格低于画面43%，严禁任何文字或水印。",
+      "negative_prompt": "黑夜，暗色调，深蓝夜空，乌云，阴天，压抑暗角，文字，汉字，字母，数字，招牌字，牌匾字，印章，水印，logo，树枝遮挡上方中心，边框，低分辨率，模糊",
+      "resolution": 1024
+    }
+  },
+  "5": {
+    "class_type": "QwenImage21Cache",
+    "inputs": {
+      "model": ["1", 0],
+      "device": "auto",
+      "dtype": "default"
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1344,
+      "height": 768,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": ["5", 0],
+      "positive": ["4", 0],
+      "negative": ["4", 1],
+      "latent_image": ["6", 0],
+      "seed": 9771,
+      "steps": 24,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": ["7", 0],
+      "vae": ["3", 0]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": ["8", 0],
+      "filename_prefix": "city_arc_poetic_cover_bright"
+    }
+  }
+}

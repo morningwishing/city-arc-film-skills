@@ -1,0 +1,97 @@
+# 《一眼故乡 · 20秒33镜》City Arc Film V5 标准 8 阶段制片流水线规范
+version: "5.0"
+name: "city-arc-film-v5-pipeline"
+description: "零成本、可复现的 20.000s / 24fps / 480帧 / 33镜 抛物线锁弧城市美学短片标准工作流"
+
+constants:
+  resolution: "1920x1080"
+  fps: 24
+  total_frames: 480
+  duration_seconds: 20.0
+  arc_lock_y_pct: 50.5
+  bright_daytime_min_ratio: 0.85
+  outro_stage1_frames: [383, 415]   # 15.958s - 17.292s ("这 里 是 / THIS IS...")
+  outro_stage2_frames: [415, 480]   # 17.292s - 20.000s ("<城市名> / <CITY EN>")
+
+stages:
+  - id: "stage_1_spec_design"
+    name: "城市 32 地标策划与 V5 配置校验"
+    command: "python templates/city_config_template.py --spec <spec_path>"
+    inputs:
+      - "city_name"
+      - "templates/city_config_template.py"
+    outputs:
+      - "examples/specs/epXX_<city>.py"
+    gates:
+      - "shots_count == 33 && total_frames == 480"
+      - "bright_daytime_ratio >= 0.85 (28/32)"
+      - "curved_bilingual_captions == 31/31"
+      - "douyin_title_len <= 30 && douyin_tags == 5"
+
+  - id: "stage_2_init"
+    name: "项目脚手架、字体与 20.000s 音频初始化"
+    command: "python engine/series_batch_engine.py --spec <spec_path> --init"
+    outputs:
+      - "output/<slug>/assets/fonts/*"
+      - "output/<slug>/assets/audio/ref_exact_20s.wav"
+      - "output/<slug>/index.html"
+
+  - id: "stage_3_plates_32"
+    name: "32 张大留白凸弧底图生成（零成本 Tier-1 / Tier-2）"
+    command: "python engine/series_batch_engine.py --spec <spec_path> --gen-plates-comfy"
+    alternative_tier1_command: "python engine/series_batch_engine.py --spec <spec_path> --conform-plates --map-json plates_map.json"
+    comfyui_workflow: "workflows/comfyui/01_qwen_image_21_plate_16x9_api.json"
+    outputs:
+      - "output/<slug>/work/v4_lock/plates/s01.png..s32.png"
+      - "output/<slug>/work/v4_lock/plates_contact_sheet.jpg"
+    visual_checkpoint: "肉眼检查 plates_contact_sheet.jpg，确保上半屏 Y=0%..48% 纯净无遮挡；不合格单镜用 --shots sXX --force --seed-offset 202 重绘。"
+
+  - id: "stage_4_videos_13"
+    name: "13 段长镜头图生视频（Wan 2.2 14B 4步加速 + 24fps 1080p 升格）"
+    command: "python engine/series_batch_engine.py --spec <spec_path> --gen-videos"
+    comfyui_workflow: "workflows/comfyui/02_wan22_i2v_14b_lightx2v_4step_api.json"
+    video_slots: ["s01", "s02", "s03", "s04", "s05", "s06", "s07", "s08", "s09", "s14", "s16", "s18", "s32"]
+    outputs:
+      - "output/<slug>/work/v4_lock/videos/*.mp4"
+      - "output/<slug>/work/v4_lock/videos_preview.jpg"
+
+  - id: "stage_5_arc_lock"
+    name: "97 列 CIE-Lab 抛物线自动检测与 Y=50.50% 锁弧求解"
+    command: "python engine/series_batch_engine.py --spec <spec_path> --lock"
+    outputs:
+      - "output/<slug>/work/v4_lock/lock_v4.json"
+      - "output/<slug>/work/v4_lock/lock_study_sheet.jpg"
+
+  - id: "stage_6_v5_render"
+    name: "480 帧母片渲染（顶部纯净天空延展 + 44pt/17.5pt 零遮挡弧形双语字幕 + 两段式片尾）"
+    command: "python engine/series_batch_engine.py --spec <spec_path> --render"
+    outputs:
+      - "output/<slug>/renders/<file_prefix>_20s_33shots.mp4"
+      - "output/<slug>/work/v4_lock/subtitle_clearance.json"
+      - "output/<slug>/work/v4_lock/contact_sheet.jpg"
+
+  - id: "stage_7_hard_6gate_audit"
+    name: "6 道硬门禁自动化质检（任一不通过即阻断）"
+    command: "python engine/series_batch_engine.py --spec <spec_path> --audit"
+    outputs:
+      - "output/<slug>/work/v4_lock/qa_gates.json"
+      - "output/<slug>/work/v4_lock/key_transitions_strip.jpg"
+    hard_gates:
+      gate1_exact_ref_audio: "corr >= 0.995 && |lag_ms| <= 1.0 && |dur - 20.0| <= 0.08"
+      gate2_33shot_frame_lock: "total_frames == 480 && max_cut_frame_err == 0"
+      gate3_zaht3_arc_lock: "|median_y_pct - 50.5| <= 0.3 && iqr <= 0.5"
+      gate4_long_shot_motion: "all 9 long shots mean_mae >= 0.25 && near_zero_steps <= 3"
+      gate5_typography_wcag: "min_wcag >= 5.5 (incl. outro f398 & f436)"
+      gate6_zero_subtitle_overlap: "max_p95_edge <= 0.10"
+    visual_checkpoint: "肉眼复核 contact_sheet.jpg 与 key_transitions_strip.jpg (f398/f436)。"
+
+  - id: "stage_8_douyin_and_covers"
+    name: "抖音横竖双版打包 + 晴岚晨曦四比例诗意书法封面 + 方案 A 文案与验收报告"
+    command: "python engine/series_batch_engine.py --spec <spec_path> --douyin && python engine/build_unified_poetic_covers.py --spec <spec_path>"
+    comfyui_workflow: "workflows/comfyui/03_qwen_image_21_bright_poetic_cover_api.json"
+    outputs:
+      - "output/<slug>/douyin_publish/01_*_横版16x9_*.mp4"
+      - "output/<slug>/douyin_publish/02_*_竖版9x16_*.mp4"
+      - "output/<slug>/douyin_publish/cover_01..cover_05*.jpg"
+      - "output/<slug>/douyin_publish/03_抖音发布文案_话题标签与置顶互动指南.md"
+      - "output/<slug>/01_*_零成本制作与验收报告.md"
