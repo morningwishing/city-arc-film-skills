@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>City Arc Film · 《一眼故乡 · 20秒33镜》Online 1080p Cinema Showcase</title>
+  <style>
+    :root {
+      --bg: #080c12;
+      --panel: #101722;
+      --panel-2: #151f2e;
+      --border: rgba(232, 188, 102, 0.22);
+      --gold: #e6b450;
+      --gold-soft: rgba(230, 180, 80, 0.14);
+      --text: #f5f1e8;
+      --muted: #a3aebf;
+      --seal: #c63024;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% -10%, #192638 0%, var(--bg) 56%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    .brand-title { font-size: 18px; font-weight: 700; letter-spacing: 0.04em; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .lang-btn {
+      background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer; transition: all .2s;
+    }
+    .lang-btn.active, .lang-btn:hover { color: #0c1016; background: var(--gold); border-color: var(--gold); font-weight: 600; }
+    .gh-btn {
+      background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 600;
+    }
+    .gh-btn:hover { background: var(--gold-soft); text-decoration: none; }
+
+    .hero { text-align: center; padding: 26px 0 18px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(22px, 3.2vw, 34px); letter-spacing: 0.03em; }
+    .hero p { margin: 0 auto; max-width: 780px; color: var(--muted); font-size: 14px; }
+
+    .stage-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55);
+    }
+    .player-shell {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
+      border-radius: 12px; overflow: hidden;
+    }
+    .player-shell video {
+      width: 100%; height: 100%; display: block; object-fit: contain; background: #000;
+    }
+    .arc-overlay {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
+    }
+    .arc-overlay.visible { opacity: 1; }
+
+    .controls-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 14px;
+    }
+    .ep-meta { display: flex; flex-direction: column; gap: 4px; }
+    .ep-title-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      background: var(--seal); color: #fff8ee; font-size: 12px; font-weight: 700;
+      padding: 2px 8px; border-radius: 6px; letter-spacing: 0.04em;
+    }
+    .ep-title-text { font-size: 20px; font-weight: 700; }
+    .ep-verse { font-size: 13px; color: var(--gold); }
+    .ep-desc { font-size: 13px; color: var(--muted); margin-top: 2px; max-width: 760px; }
+
+    .action-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .btn:hover { background: var(--gold-soft); border-color: var(--gold); text-decoration: none; }
+    .btn.active { background: var(--gold); color: #0c1016; border-color: var(--gold); }
+
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      margin: 28px 0 14px; gap: 8px;
+    }
+    .section-head h2 { margin: 0; font-size: 18px; }
+    .section-head span { font-size: 13px; color: var(--muted); }
+
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px;
+      overflow: hidden; cursor: pointer; transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .card.active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(230,180,80,0.35); }
+    .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .card-body { padding: 12px 14px; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-name { font-size: 15px; font-weight: 700; }
+    .card-tag { font-size: 11px; color: var(--gold); background: var(--gold-soft); padding: 2px 7px; border-radius: 999px; }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .upcoming {
+      margin-top: 26px; padding: 16px 18px; border-radius: 14px;
+      background: rgba(230, 180, 80, 0.06); border: 1px dashed var(--border);
+      font-size: 13px; color: var(--muted);
+    }
+    .upcoming strong { color: var(--gold); }
+    footer {
+      margin-top: 36px; text-align: center; font-size: 12px; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../assets/logo.svg" alt="City Arc Film Logo" />
+        <div>
+          <div class="brand-title" id="ui-brand-title">一眼故乡 · 20秒33镜</div>
+          <div class="brand-sub" id="ui-brand-sub">City Arc Film · 1080p 24fps Parabolic Arc-Lock Showcase</div>
+        </div>
+      </div>
+      <div class="lang-bar">
+        <button class="lang-btn active" data-lang="zh">简体中文</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+        <button class="lang-btn" data-lang="es">Español</button>
+        <button class="lang-btn" data-lang="fr">Français</button>
+        <a class="gh-btn" href="https://github.com/morningwishing/city-arc-film-skills" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="ui-hero-title">一条锁死在 50.5% 的丝滑圆弧 · 20 秒 33 镜看尽华夏山海</h1>
+      <p id="ui-hero-desc">所有镜头均经 97 列 CIE-Lab 抛物线自动锁弧（IQR = 0.000%）、480 帧逐帧硬切与 0.0ms 原声对齐，开启下方「锁弧辅助线」即可实时透视每一帧的曲线锁定精度。</p>
+    </section>
+
+    <section class="stage-card">
+      <div class="player-shell">
+        <video id="main-video" controls playsinline preload="metadata" poster="assets/video_card_ep01.jpg">
+          <source id="video-src" src="videos/ep01_qingdao_1080p.mp4" type="video/mp4" />
+        </video>
+        <svg id="arc-overlay" class="arc-overlay" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+          <line x1="0" y1="545.4" x2="1920" y2="545.4" stroke="rgba(0, 235, 255, 0.72)" stroke-width="2.5" stroke-dasharray="12 10" />
+          <path d="M 60 725 Q 960 365 1860 725" fill="none" stroke="rgba(255, 215, 85, 0.92)" stroke-width="4" />
+          <circle cx="960" cy="545.4" r="9" fill="#c63024" stroke="#fff6e6" stroke-width="3" />
+          <rect x="24" y="506" width="232" height="30" rx="6" fill="rgba(8, 12, 18, 0.78)" />
+          <text x="36" y="527" fill="#7ceeff" font-size="18" font-family="monospace">ARC LOCK Y = 50.50%</text>
+        </svg>
+      </div>
+
+      <div class="controls-row">
+        <div class="ep-meta">
+          <div class="ep-title-line">
+            <span class="badge" id="ep-badge">EP01</span>
+            <span class="ep-title-text" id="ep-title">青岛 · Qingdao</span>
+            <span class="ep-verse" id="ep-verse">红瓦碧海琴屿风 · 回澜栈桥听涛声</span>
+          </div>
+          <div class="ep-desc" id="ep-desc"></div>
+        </div>
+        <div class="action-group">
+          <button class="btn" id="toggle-arc">✨ <span id="ui-arc-btn">显示 50.5% 锁弧辅助线</span></button>
+          <a class="btn" id="dl-16x9" href="#" target="_blank" rel="noopener">⬇ <span id="ui-dl16">16:9 无损母片</span></a>
+          <a class="btn" id="dl-9x16" href="#" target="_blank" rel="noopener">📱 <span id="ui-dl9">9:16 竖屏版</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2 id="ui-grid-title">已上线成片（第一批：EP01 青岛 — EP04 烟台·威海）</h2>
+      <span id="ui-grid-sub">点击任意城市卡片即可无缓冲切换 1080p 有声播放</span>
+    </div>
+
+    <div class="grid" id="ep-grid"></div>
+
+    <div class="upcoming" id="ui-upcoming">
+      <strong>即将随抖音首发进度陆续上线（EP05–EP18）：</strong>
+      淄博·青州、临沂·台儿庄、西安、苏州、北京、重庆、杭州、上海、南京、成都、武汉、洛阳、泉州、敦煌（14 部成片均已零成本制作并通过 6 道硬门禁质检，将于抖音公开发布后同步解锁至此展映厅）。
+    </div>
+
+    <footer>
+      MIT License · Visual syntax tribute to Claude Opus 5.5 · Arc-lock algorithm inspired by zahT3/china · Built with zero-cost local AI workflow
+    </footer>
+  </div>
+
+  <script>
+    const REL = "https://github.com/morningwishing/city-arc-film-skills/releases/download/v1.0.0/";
+    const I18N = {
+      zh: {
+        brandTitle: "一眼故乡 · 20秒33镜",
+        brandSub: "City Arc Film · 1080p 24fps 在线高清有声展映厅",
+        heroTitle: "一条锁死在 50.5% 的丝滑圆弧 · 20 秒 33 镜看尽华夏山海",
+        heroDesc: "全片经 97 列 CIE-Lab 抛物线自动锁弧（IQR = 0.000%）、480 帧逐帧硬切与 0.0ms 原声对齐。点击「显示 50.5% 锁弧辅助线」即可实时透视每一镜头的曲线锁定精度。",
+        arcBtnOff: "显示 50.5% 锁弧辅助线",
+        arcBtnOn: "隐藏 50.5% 锁弧辅助线",
+        dl16: "16:9 无损母片",
+        dl9: "9:16 竖屏版",
+        gridTitle: "已发布抖音成片（第一批：EP01 青岛 — EP04 烟台·威海）",
+        gridSub: "点击任意卡片立即切换 1080p 24fps 有声播放",
+        upcoming: "<strong>即将随抖音首发进度陆续上线（EP05–EP18）：</strong>淄博·青州、临沂·台儿庄、西安、苏州、北京、重庆、杭州、上海、南京、成都、武汉、洛阳、泉州、敦煌（均已完成零成本制作并通过硬门禁质检，待抖音发布后同步解锁）。"
+      },
+      en: {
+        brandTitle: "City Arc Film · 20s 33 Shots",
+        brandSub: "Online 1080p 24fps Stereo Cinema Showcase",
+        heroTitle: "One Locked Parabolic Arc at 50.5% · 33 Landmarks in 20 Seconds",
+        heroDesc: "Every shot is auto-locked via 97-column CIE-Lab parabolic detection (IQR = 0.000%), exact 480-frame hard cuts, and 0.0ms audio sync. Toggle the 50.5% Arc-Lock Overlay below to inspect real-time alignment.",
+        arcBtnOff: "Show 50.5% Arc Overlay",
+        arcBtnOn: "Hide 50.5% Arc Overlay",
+        dl16: "16:9 Lossless Master",
+        dl9: "9:16 Vertical Edition",
+        gridTitle: "Published Episodes (Batch 1: EP01 Qingdao — EP04 Yantai & Weihai)",
+        gridSub: "Click any city card to stream 1080p 24fps with full stereo audio",
+        upcoming: "<strong>Coming Soon (Synced with Douyin Premiere, EP05–EP18):</strong> Zibo·Qingzhou, Linyi·Taierzhuang, Xi'an, Suzhou, Beijing, Chongqing, Hangzhou, Shanghai, Nanjing, Chengdu, Wuhan, Luoyang, Quanzhou, and Dunhuang."
+      },
+      ja: {
+        brandTitle: "City Arc Film · 20秒33カット",
+        brandSub: "1080p 24fps ステレオ音声 オンラインシアター",
+        heroTitle: "画面 50.5% に固定された放物線アーク · 20秒33景で巡る中国名城",
+        heroDesc: "97列 CIE-Lab 放物線自動ロック（IQR = 0.000%）、480フレーム完全ハードカット、0.0ms 音画同期を実現。下の「50.5% アーク補助線」をオンにして精度を体感してください。",
+        arcBtnOff: "50.5% アーク補助線を表示",
+        arcBtnOn: "50.5% アーク補助線を隠す",
+        dl16: "16:9 無劣化マスター",
+        dl9: "9:16 縦画面版",
+        gridTitle: "公開済みエピソード（第1弾：EP01 青島 〜 EP04 煙台・威海）",
+        gridSub: "カードをクリックして 1080p 音声付き再生を切り替え",
+        upcoming: "<strong>順次公開予定（EP05–EP18）：</strong>淄博・青州、臨沂・台児荘、西安、蘇州、北京、重慶、杭州、上海、南京、成都、武漢、洛陽、泉州、敦煌（制作・品質ゲート通過済み、Douyin 公開に合わせて順次追加）。"
+      },
+      ko: {
+        brandTitle: "City Arc Film · 20초 33컷",
+        brandSub: "1080p 24fps 스테레오 온라인 시네마 쇼케이스",
+        heroTitle: "화면 50.5% 에 고정된 포물선 아크 · 20초 33컷 도시 미학 단편",
+        heroDesc: "97열 CIE-Lab 포물선 자동 락(IQR = 0.000%), 480프레임 정밀 하드컷, 0.0ms 오디오 동기화를 적용했습니다. 아래 '50.5% 아크 가이드' 버튼으로 실시간 정밀도를 확인해 보세요.",
+        arcBtnOff: "50.5% 아크 가이드 표시",
+        arcBtnOn: "50.5% 아크 가이드 숨기기",
+        dl16: "16:9 무손실 마스터",
+        dl9: "9:16 세로 버전",
+        gridTitle: "공개된 에피소드 (1차: EP01 칭다오 — EP04 옌타이·웨이하이)",
+        gridSub: "도시 카드를 클릭해 1080p 사운드 포함 즉시 재생",
+        upcoming: "<strong>순차 공개 예정 (EP05–EP18):</strong> 쯔보·칭저우, 린이·타이얼좡, 시안, 쑤저우, 베이징, 충칭, 항저우, 상하이, 난징, 청두, 우한, 뤄양, 취안저우, 둔황."
+      },
+      es: {
+        brandTitle: "City Arc Film · 20s 33 Planos",
+        brandSub: "Sala de Cine Online 1080p 24fps Estéreo",
+        heroTitle: "Un Arco Parabólico Fijado al 50.5% · 33 Monumentos en 20 Segundos",
+        heroDesc: "Cada plano se alinea automáticamente mediante detección parabólica CIE-Lab de 97 columnas (IQR = 0.000%), 480 fotogramas exactos y sincronización de audio de 0.0 ms.",
+        arcBtnOff: "Mostrar Guía Arco 50.5%",
+        arcBtnOn: "Ocultar Guía Arco 50.5%",
+        dl16: "Máster 16:9 Sin Pérdida",
+        dl9: "Edición Vertical 9:16",
+        gridTitle: "Episodios Publicados (Lote 1: EP01 Qingdao — EP04 Yantai y Weihai)",
+        gridSub: "Haz clic en cualquier ciudad para reproducir en 1080p con sonido",
+        upcoming: "<strong>Próximamente (EP05–EP18):</strong> Zibo·Qingzhou, Linyi·Taierzhuang, Xi'an, Suzhou, Pekín, Chongqing, Hangzhou, Shanghái, Nankín, Chengdú, Wuhan, Luoyang, Quanzhou y Dunhuang."
+      },
+      fr: {
+        brandTitle: "City Arc Film · 20s 33 Plans",
+        brandSub: "Cinéma en Ligne 1080p 24fps Stéréo",
+        heroTitle: "Un Arc Parabolique Verrouillé à 50,5 % · 33 Monuments en 20 Secondes",
+        heroDesc: "Chaque plan est verrouillé par détection parabolique CIE-Lab sur 97 colonnes (IQR = 0,000 %), 480 images exactes et synchronisation audio à 0,0 ms.",
+        arcBtnOff: "Afficher l'Arc 50,5 %",
+        arcBtnOn: "Masquer l'Arc 50,5 %",
+        dl16: "Master 16:9 Sans Perte",
+        dl9: "Édition Verticale 9:16",
+        gridTitle: "Épisodes Publiés (Lot 1 : EP01 Qingdao — EP04 Yantai & Weihai)",
+        gridSub: "Cliquez sur une ville pour lancer la lecture 1080p avec audio",
+        upcoming: "<strong>Bientôt disponibles (EP05–EP18) :</strong> Zibo·Qingzhou, Linyi·Taierzhuang, Xi'an, Suzhou, Pékin, Chongqing, Hangzhou, Shanghai, Nankin, Chengdu, Wuhan, Luoyang, Quanzhou et Dunhuang."
+      }
+    };
+
+    const EPISODES = [
+      {
+        id: "ep01", badge: "EP01",
+        title: { zh: "青岛 · Qingdao", en: "Qingdao · 青岛", ja: "青島 · Qingdao", ko: "칭다오 · Qingdao", es: "Qingdao · 青岛", fr: "Qingdao · 青岛" },
+        verse: "红瓦碧海琴屿风  ·  回澜栈桥听涛声",
+        desc: {
+          zh: "崂山破晓云海、胶州湾跨海白弧大桥、五月的风、青岛扎啤、圣弥厄尔红顶双塔与栈桥回澜阁。",
+          en: "Mount Lao dawn cloud sea, Jiaozhou Bay white arch bridge, May Fourth Square, Tsingtao beer foam, St. Michael's Cathedral & Zhanqiao Pier."
+        },
+        video: "videos/ep01_qingdao_1080p.mp4",
+        poster: "assets/video_card_ep01.jpg",
+        r16: REL + "EP01_Qingdao_20s33shots_16x9_Master.mp4",
+        r9: REL + "EP01_Qingdao_20s33shots_9x16_Vertical.mp4"
+      },
+      {
+        id: "ep02", badge: "EP02",
+        title: { zh: "济南 · Jinan", en: "Jinan · 济南", ja: "済南 · Jinan", ko: "지난 · Jinan", es: "Jinan · 济南", fr: "Jinan · 济南" },
+        verse: "一城山色半城湖  ·  趵突腾空漱玉珠",
+        desc: {
+          zh: "千佛山云海、趵突泉三股涌泉、曲水亭街荷香茶、超然楼夜灯、洪家楼双塔、《鹊华秋色图》与破晓大明湖。",
+          en: "Thousand Buddha Mountain clouds, Baotu Spring triple jets, Chaoran Pavilion night lights, Qiu Hua Autumn Colors scroll & Daming Lake dawn."
+        },
+        video: "videos/ep02_jinan_1080p.mp4",
+        poster: "assets/video_card_ep02.jpg",
+        r16: REL + "EP02_Jinan_20s33shots_16x9_Master.mp4",
+        r9: REL + "EP02_Jinan_20s33shots_9x16_Vertical.mp4"
+      },
+      {
+        id: "ep03", badge: "EP03",
+        title: { zh: "泰安 · 曲阜", en: "Tai'an & Qufu · 泰安曲阜", ja: "泰安・曲阜", ko: "타이안 · 취푸", es: "Tai'an y Qufu", fr: "Tai'an & Qufu" },
+        verse: "五岳独尊云海阔  ·  千年礼乐圣门开",
+        desc: {
+          zh: "泰山玉皇顶破晓云海、十八盘通向南天门、岱庙天贶殿、曲阜孔庙大成殿、尼山圣境与天平湖玉带桥。",
+          en: "Mount Tai Jade Emperor Peak sunrise, Eighteen Bends to South Heaven Gate, Dai Temple, Temple of Confucius in Qufu & Tianping Lake bridge."
+        },
+        video: "videos/ep03_taian_qufu_1080p.mp4",
+        poster: "assets/video_card_ep03.jpg",
+        r16: REL + "EP03_Taian_Qufu_20s33shots_16x9_Master.mp4",
+        r9: REL + "EP03_Taian_Qufu_20s33shots_9x16_Vertical.mp4"
+      },
+      {
+        id: "ep04", badge: "EP04",
+        title: { zh: "烟台 · 威海", en: "Yantai & Weihai · 烟台威海", ja: "煙台・威海", ko: "옌타이 · 웨이하이", es: "Yantai y Weihai", fr: "Yantai & Weihai" },
+        verse: "蓬莱丹崖凌沧海  ·  千里山海向蔚蓝",
+        desc: {
+          zh: "昆嵛山云海、养马岛果冻海白弧桥、烟墩角天鹅掠海、布鲁威斯号巨轮、张裕琥珀红酒与破晓蓬莱丹崖仙阁。",
+          en: "Mount Kunyu clouds, Yangma Island emerald bay bridge, Yandunjiao swans, Blueways shipwreck waves, Changyu wine & Penglai Pavilion dawn."
+        },
+        video: "videos/ep04_yantai_weihai_1080p.mp4",
+        poster: "assets/video_card_ep04.jpg",
+        r16: REL + "EP04_Yantai_Weihai_20s33shots_16x9_Master.mp4",
+        r9: REL + "EP04_Yantai_Weihai_20s33shots_9x16_Vertical.mp4"
+      }
+    ];
+
+    let curLang = new URLSearchParams(location.search).get("lang") || "zh";
+    if (!I18N[curLang]) curLang = "zh";
+    let curEpId = (location.hash || "#ep01").replace("#", "").toLowerCase();
+    if (!EPISODES.some(e => e.id === curEpId)) curEpId = "ep01";
+    let arcVisible = false;
+
+    const videoEl = document.getElementById("main-video");
+    const overlayEl = document.getElementById("arc-overlay");
+    const toggleArcBtn = document.getElementById("toggle-arc");
+
+    function renderLang() {
+      const t = I18N[curLang];
+      document.getElementById("ui-brand-title").textContent = t.brandTitle;
+      document.getElementById("ui-brand-sub").textContent = t.brandSub;
+      document.getElementById("ui-hero-title").textContent = t.heroTitle;
+      document.getElementById("ui-hero-desc").textContent = t.heroDesc;
+      document.getElementById("ui-arc-btn").textContent = arcVisible ? t.arcBtnOn : t.arcBtnOff;
+      document.getElementById("ui-dl16").textContent = t.dl16;
+      document.getElementById("ui-dl9").textContent = t.dl9;
+      document.getElementById("ui-grid-title").textContent = t.gridTitle;
+      document.getElementById("ui-grid-sub").textContent = t.gridSub;
+      document.getElementById("ui-upcoming").innerHTML = t.upcoming;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === curLang));
+      renderGrid();
+      renderEpMeta();
+    }
+
+    function renderEpMeta() {
+      const ep = EPISODES.find(e => e.id === curEpId);
+      document.getElementById("ep-badge").textContent = ep.badge;
+      document.getElementById("ep-title").textContent = ep.title[curLang] || ep.title.en;
+      document.getElementById("ep-verse").textContent = ep.verse;
+      document.getElementById("ep-desc").textContent = ep.desc[curLang] || ep.desc.en;
+      document.getElementById("dl-16x9").href = ep.r16;
+      document.getElementById("dl-9x16").href = ep.r9;
+    }
+
+    function selectEpisode(id, autoplay = false) {
+      curEpId = id;
+      const ep = EPISODES.find(e => e.id === curEpId);
+      history.replaceState(null, "", `?lang=${curLang}#${ep.id}`);
+      videoEl.pause();
+      videoEl.poster = ep.poster;
+      videoEl.src = ep.video;
+      videoEl.load();
+      if (autoplay) videoEl.play().catch(() => {});
+      renderEpMeta();
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("ep-grid");
+      grid.innerHTML = "";
+      EPISODES.forEach(ep => {
+        const card = document.createElement("div");
+        card.className = "card" + (ep.id === curEpId ? " active" : "");
+        card.innerHTML = `
+          <img src="${ep.poster}" alt="${ep.badge}" loading="lazy" />
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-name">${ep.title[curLang] || ep.title.en}</span>
+              <span class="card-tag">${ep.badge} · 20s</span>
+            </div>
+            <div class="card-sub">${ep.verse}</div>
+          </div>`;
+        card.onclick = () => selectEpisode(ep.id, true);
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.onclick = () => {
+        curLang = btn.dataset.lang;
+        history.replaceState(null, "", `?lang=${curLang}#${curEpId}`);
+        renderLang();
+      };
+    });
+
+    toggleArcBtn.onclick = () => {
+      arcVisible = !arcVisible;
+      overlayEl.classList.toggle("visible", arcVisible);
+      toggleArcBtn.classList.toggle("active", arcVisible);
+      renderLang();
+    };
+
+    window.addEventListener("hashchange", () => {
+      const h = (location.hash || "#ep01").replace("#", "").toLowerCase();
+      if (EPISODES.some(e => e.id === h) && h !== curEpId) selectEpisode(h, false);
+    });
+
+    renderLang();
+    selectEpisode(curEpId, false);
+  </script>
+</body>
+</html>

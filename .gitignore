@@ -11,6 +11,7 @@ venv/
 # Generated production outputs & caches
 output/
 *.mp4
+!/docs/videos/*.mp4
 *.mov
 *.mkv
 *.avi
