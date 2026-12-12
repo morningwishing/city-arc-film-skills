@@ -1,10 +1,12 @@
 <div align="center">
 
-<img src="../../assets/logo.svg" alt="City Arc Film Logo" width="96" height="96" />
+<img src="../../assets/logo.svg" alt="City Arc Film Logo" width="84" height="84" /> &nbsp;&nbsp; <img src="../../assets/ruomushuzhou-logo.png" alt="若木书舟 ruomushuzhou Logo" width="84" height="84" />
 
 # City Arc Film Skills · Films Urbains 20s / 33 Plans à Arc Parabolique
 
 **Workflow IA à Coût Zéro et Bibliothèque Standard de Compétences Multi-Agents (V5)**
+
+<sub>Conçu et publié en open-source par **若木书舟 (Ruomu Shuzhou / `ruomushuzhou`)**</sub>
 
 [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français**
 
@@ -131,5 +133,6 @@ python scripts/smoke_test_pipeline.py
 
 ## 🙏 Crédits & Licence
 
+- Publié et maintenu en open-source par **若木书舟 (Ruomu Shuzhou / `ruomushuzhou`)**.
 - Hommage visuel à **Claude Opus 5.5** ; verrouillage d'arc inspiré par **[zahT3/china](https://github.com/zahT3/china)**.
 - Publié sous licence **[MIT](../../LICENSE)**.

@@ -8,6 +8,7 @@ version = "1.0.0"
 description = "Standardized zero-cost workflow and multi-agent skill library for 20s 33-shot parabolic arc-locked city films (V5)."
 readme = "README.md"
 license = {text = "MIT"}
+authors = [{name = "若木书舟 (ruomushuzhou)"}]
 requires-python = ">=3.10"
 dependencies = [
     "pillow>=10.0.0",

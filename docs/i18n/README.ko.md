@@ -1,10 +1,12 @@
 <div align="center">
 
-<img src="../../assets/logo.svg" alt="City Arc Film Logo" width="96" height="96" />
+<img src="../../assets/logo.svg" alt="City Arc Film Logo" width="84" height="84" /> &nbsp;&nbsp; <img src="../../assets/ruomushuzhou-logo.png" alt="若木书舟 ruomushuzhou Logo" width="84" height="84" />
 
 # City Arc Film Skills · 20초 33컷 포물선 아크 고정 도시 미학 단편 워크플로우 & 스킬 라이브러리
 
 **제로 코스트 AI 영상 제작 워크플로우 및 멀티 에이전트 표준 스킬 라이브러리 (V5)**
+
+<sub>제작 및 오픈소스 공개: **若木书舟 (Ruomu Shuzhou / `ruomushuzhou`)**</sub>
 
 [简体中文](../../README.md) · [English](README.en.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Français](README.fr.md)
 
@@ -147,5 +149,6 @@ python scripts/smoke_test_pipeline.py
 
 ## 🙏 크레딧 & 라이선스
 
+- **若木书舟 (Ruomu Shuzhou / `ruomushuzhou`)** 팀에서 표준화 및 오픈소스로 공개합니다.
 - 시각 문법은 **Claude Opus 5.5** 에 대한 오마주이며, 포물선 자동 락 알고리즘은 **[zahT3/china](https://github.com/zahT3/china)** 에서 영감을 받았습니다.
 - **[MIT License](../../LICENSE)** 로 공개됩니다.

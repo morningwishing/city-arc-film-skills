@@ -1,7 +1,10 @@
 {
   "name": "city-arc-film",
   "version": "1.0.0",
-  "description": "Standardized zero-cost workflow & multi-agent skill library for 20s 33-shot parabolic arc-locked city aesthetic films (V5).",
+  "author": {
+    "name": "若木书舟 (ruomushuzhou)"
+  },
+  "description": "Standardized zero-cost workflow & multi-agent skill library for 20s 33-shot parabolic arc-locked city aesthetic films (V5), open-sourced by 若木书舟 (ruomushuzhou).",
   "license": "MIT",
   "keywords": [
     "city-arc-film",

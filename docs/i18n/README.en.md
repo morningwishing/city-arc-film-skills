@@ -1,15 +1,18 @@
 <div align="center">
 
-<img src="../../assets/logo.svg" alt="City Arc Film Logo" width="96" height="96" />
+<img src="../../assets/logo.svg" alt="City Arc Film Logo" width="84" height="84" /> &nbsp;&nbsp; <img src="../../assets/ruomushuzhou-logo.png" alt="Ruomu Shuzhou (ruomushuzhou) Logo" width="84" height="84" />
 
 # City Arc Film Skills · One-Arc Hometown (20s / 33 Shots)
 
 **Zero-Cost AI Workflow & Multi-Agent Skill Library for 20-Second, 33-Shot Parabolic Arc-Locked City Aesthetic Films (V5)**
 
+<sub>Crafted &amp; Open-Sourced by **若木书舟 (Ruomu Shuzhou / `ruomushuzhou`)**</sub>
+
 [简体中文](../../README.md) · **English** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md)
 
 [![Online 1080p Cinema](https://img.shields.io/badge/🎬_Online_1080p_Cinema-24fps_Stereo-e6b450?style=for-the-badge)](https://morningwishing.github.io/city-arc-film-skills/?lang=en)
 [![GitHub Release](https://img.shields.io/badge/📦_Lossless_Masters-v1.0.0_(EP01--EP04)-256d68?style=for-the-badge)](https://github.com/morningwishing/city-arc-film-skills/releases/tag/v1.0.0)
+[![Studio](https://img.shields.io/badge/若木书舟-ruomushuzhou-1f3a34?style=for-the-badge)](https://github.com/morningwishing/city-arc-film-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](../../LICENSE)
 
 </div>
@@ -165,5 +168,6 @@ python scripts/run_city_pipeline.py --ep ep07 --mode full
 
 ## 🙏 Credits & License
 
+- Open-sourced and maintained by **若木书舟 (Ruomu Shuzhou / `ruomushuzhou`)**, specializing in standardized AI video & multi-agent creative workflows.
 - Visual grammar tribute to **Claude Opus 5.5**; parabolic arc-locking inspired by **[zahT3/china](https://github.com/zahT3/china)**.
 - Licensed under **[MIT License](../../LICENSE)**. Bootstrapped CJK fonts (`Noto Serif SC`, `LXGW WenKai`, `Ma Shan Zheng`) are **SIL Open Font License 1.1**.

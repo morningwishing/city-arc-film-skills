@@ -1,10 +1,12 @@
 <div align="center">
 
-<img src="../../assets/logo.svg" alt="City Arc Film Logo" width="96" height="96" />
+<img src="../../assets/logo.svg" alt="City Arc Film Logo" width="84" height="84" /> &nbsp;&nbsp; <img src="../../assets/ruomushuzhou-logo.png" alt="若木書舟 ruomushuzhou Logo" width="84" height="84" />
 
 # City Arc Film Skills · 20秒33カット 放物線アーク固定 都市映像ワークフロー＆スキルライブラリ
 
 **ゼロコスト AI 映像制作ワークフロー ＆ マルチエージェント標準スキルライブラリ（V5）**
+
+<sub>制作・オープンソース提供：**若木书舟（Ruomu Shuzhou / `ruomushuzhou`）**</sub>
 
 [简体中文](../../README.md) · [English](README.en.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md)
 
@@ -147,5 +149,6 @@ python scripts/smoke_test_pipeline.py
 
 ## 🙏 クレジット＆ライセンス
 
+- **若木书舟（Ruomu Shuzhou / `ruomushuzhou`）** チームにより標準化・オープンソース公開。
 - ビジュアル文法は **Claude Opus 5.5** へオマージュ、放物線自動ロックの発想は **[zahT3/china](https://github.com/zahT3/china)** を参考にしています。
 - コード・ワークフロー・スキル定義は **[MIT License](../../LICENSE)** です。

@@ -2,7 +2,10 @@
   "name": "city-arc-film",
   "displayName": "一眼故乡 · 20秒33镜 (City Arc Film)",
   "version": "1.0.0",
-  "description": "零成本 20 秒 33 镜抛物线锁弧城市美学短片标准工作流与多智能体技能库：内置 CIE-Lab 自动锁弧、44pt/17.5pt 零遮挡双语弧形字幕、两段式和弦片尾、6 道硬门禁质检与晴岚晨曦诗意书法封面引擎。",
+  "author": "若木书舟 (ruomushuzhou)",
+  "homepage": "https://morningwishing.github.io/city-arc-film-skills/",
+  "repository": "https://github.com/morningwishing/city-arc-film-skills",
+  "description": "若木书舟 (ruomushuzhou) 开源出品：零成本 20 秒 33 镜抛物线锁弧城市美学短片标准工作流与多智能体技能库，内置 CIE-Lab 自动锁弧、44pt/17.5pt 零遮挡双语弧形字幕、两段式和弦片尾、6 道硬门禁质检与晴岚晨曦诗意书法封面引擎。",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "为「桂林」策划并制作一集《一眼故乡 · 20秒33镜》V5 零成本城市短片",

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>City Arc Film · 《一眼故乡 · 20秒33镜》Online 1080p Cinema Showcase</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <title>City Arc Film · 《一眼故乡 · 20秒33镜》 | 若木书舟 ruomushuzhou</title>
   <style>
     :root {
       --bg: #080c12;
@@ -32,10 +33,24 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img { width: 40px; height: 40px; border-radius: 10px; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand img.series-logo { width: 42px; height: 42px; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
     .brand-title { font-size: 18px; font-weight: 700; letter-spacing: 0.04em; }
     .brand-sub { font-size: 12px; color: var(--muted); }
+    .studio-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 4px 11px 4px 6px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);
+      font-size: 12px; color: var(--text); margin-left: 6px;
+    }
+    .studio-pill img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+    .studio-pill span { color: var(--gold); font-weight: 600; }
+    .city-seal {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--seal); color: #fff8ee; border: 1px solid rgba(255,245,232,0.55);
+      font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
+      letter-spacing: 0.08em;
+    }
     .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .lang-btn {
       background: transparent; color: var(--muted); border: 1px solid rgba(255,255,255,0.12);
@@ -130,10 +145,14 @@
   <div class="wrap">
     <header class="topbar">
       <div class="brand">
-        <img src="../assets/logo.svg" alt="City Arc Film Logo" />
+        <img class="series-logo" src="assets/logo.svg" alt="City Arc Film Logo" />
         <div>
           <div class="brand-title" id="ui-brand-title">一眼故乡 · 20秒33镜</div>
           <div class="brand-sub" id="ui-brand-sub">City Arc Film · 1080p 24fps Parabolic Arc-Lock Showcase</div>
+        </div>
+        <div class="studio-pill" title="若木书舟 · ruomushuzhou">
+          <img src="assets/ruomushuzhou-logo.png" alt="若木书舟 ruomushuzhou" />
+          <span>若木书舟</span> · ruomushuzhou
         </div>
       </div>
       <div class="lang-bar">
@@ -171,6 +190,7 @@
           <div class="ep-title-line">
             <span class="badge" id="ep-badge">EP01</span>
             <span class="ep-title-text" id="ep-title">青岛 · Qingdao</span>
+            <span class="city-seal" id="ep-seal">山海</span>
             <span class="ep-verse" id="ep-verse">红瓦碧海琴屿风 · 回澜栈桥听涛声</span>
           </div>
           <div class="ep-desc" id="ep-desc"></div>
@@ -195,8 +215,8 @@
       淄博·青州、临沂·台儿庄、西安、苏州、北京、重庆、杭州、上海、南京、成都、武汉、洛阳、泉州、敦煌（14 部成片均已零成本制作并通过 6 道硬门禁质检，将于抖音公开发布后同步解锁至此展映厅）。
     </div>
 
-    <footer>
-      MIT License · Visual syntax tribute to Claude Opus 5.5 · Arc-lock algorithm inspired by zahT3/china · Built with zero-cost local AI workflow
+    <footer id="ui-footer">
+      Crafted &amp; Open-Sourced by <strong>若木书舟 (ruomushuzhou)</strong> · MIT License · Visual syntax tribute to Claude Opus 5.5 · Arc-lock inspired by zahT3/china
     </footer>
   </div>
 
@@ -285,7 +305,7 @@
 
     const EPISODES = [
       {
-        id: "ep01", badge: "EP01",
+        id: "ep01", badge: "EP01", seal: "山海",
         title: { zh: "青岛 · Qingdao", en: "Qingdao · 青岛", ja: "青島 · Qingdao", ko: "칭다오 · Qingdao", es: "Qingdao · 青岛", fr: "Qingdao · 青岛" },
         verse: "红瓦碧海琴屿风  ·  回澜栈桥听涛声",
         desc: {
@@ -298,7 +318,7 @@
         r9: REL + "EP01_Qingdao_20s33shots_9x16_Vertical.mp4"
       },
       {
-        id: "ep02", badge: "EP02",
+        id: "ep02", badge: "EP02", seal: "泉城",
         title: { zh: "济南 · Jinan", en: "Jinan · 济南", ja: "済南 · Jinan", ko: "지난 · Jinan", es: "Jinan · 济南", fr: "Jinan · 济南" },
         verse: "一城山色半城湖  ·  趵突腾空漱玉珠",
         desc: {
@@ -311,7 +331,7 @@
         r9: REL + "EP02_Jinan_20s33shots_9x16_Vertical.mp4"
       },
       {
-        id: "ep03", badge: "EP03",
+        id: "ep03", badge: "EP03", seal: "岱宗",
         title: { zh: "泰安 · 曲阜", en: "Tai'an & Qufu · 泰安曲阜", ja: "泰安・曲阜", ko: "타이안 · 취푸", es: "Tai'an y Qufu", fr: "Tai'an & Qufu" },
         verse: "五岳独尊云海阔  ·  千年礼乐圣门开",
         desc: {
@@ -324,7 +344,7 @@
         r9: REL + "EP03_Taian_Qufu_20s33shots_9x16_Vertical.mp4"
       },
       {
-        id: "ep04", badge: "EP04",
+        id: "ep04", badge: "EP04", seal: "仙境",
         title: { zh: "烟台 · 威海", en: "Yantai & Weihai · 烟台威海", ja: "煙台・威海", ko: "옌타이 · 웨이하이", es: "Yantai y Weihai", fr: "Yantai & Weihai" },
         verse: "蓬莱丹崖凌沧海  ·  千里山海向蔚蓝",
         desc: {
@@ -369,6 +389,7 @@
       const ep = EPISODES.find(e => e.id === curEpId);
       document.getElementById("ep-badge").textContent = ep.badge;
       document.getElementById("ep-title").textContent = ep.title[curLang] || ep.title.en;
+      document.getElementById("ep-seal").textContent = ep.seal;
       document.getElementById("ep-verse").textContent = ep.verse;
       document.getElementById("ep-desc").textContent = ep.desc[curLang] || ep.desc.en;
       document.getElementById("dl-16x9").href = ep.r16;
@@ -398,7 +419,7 @@
           <img src="${ep.poster}" alt="${ep.badge}" loading="lazy" />
           <div class="card-body">
             <div class="card-top">
-              <span class="card-name">${ep.title[curLang] || ep.title.en}</span>
+              <span class="card-name">${ep.title[curLang] || ep.title.en} <span class="city-seal">${ep.seal}</span></span>
               <span class="card-tag">${ep.badge} · 20s</span>
             </div>
             <div class="card-sub">${ep.verse}</div>

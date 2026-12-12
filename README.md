@@ -1,15 +1,18 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="City Arc Film Logo" width="96" height="96" />
+<img src="assets/logo.svg" alt="City Arc Film Logo" width="84" height="84" /> &nbsp;&nbsp; <img src="assets/ruomushuzhou-logo.png" alt="若木书舟 ruomushuzhou Logo" width="84" height="84" />
 
 # City Arc Film Skills · 《一眼故乡 · 20秒33镜》
 
 **零成本 20 秒 33 镜抛物线锁弧城市美学短片 · 标准工作流与多智能体技能库（V5）**
 
+<sub>出品与开源维护：**若木书舟（Ruomu Shuzhou / `ruomushuzhou`）**</sub>
+
 **简体中文** · [English](docs/i18n/README.en.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md)
 
 [![Online 1080p Cinema](https://img.shields.io/badge/🎬_在线高清有声展映厅-1080p_24fps-e6b450?style=for-the-badge)](https://morningwishing.github.io/city-arc-film-skills/)
 [![GitHub Release](https://img.shields.io/badge/📦_无损母片下载-v1.0.0_(EP01--EP04)-256d68?style=for-the-badge)](https://github.com/morningwishing/city-arc-film-skills/releases/tag/v1.0.0)
+[![Studio](https://img.shields.io/badge/若木书舟-ruomushuzhou-1f3a34?style=for-the-badge)](https://github.com/morningwishing/city-arc-film-skills)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
 </div>
@@ -184,7 +187,8 @@ python scripts/run_city_pipeline.py --ep ep07 --mode full
 
 ---
 
-## 🙏 致敬与开源协议
+## 🙏 出品、致敬与开源协议
 
+- 由 **若木书舟（Ruomu Shuzhou / `ruomushuzhou`）** 团队标准化开源维护，专注 AI 标准化音视频与多智能体内容工作流研发。
 - 视觉语法致敬 **Claude Opus 5.5** 概念宣传片，抛物线自动锁弧算法思路参考开源项目 **[zahT3/china](https://github.com/zahT3/china)**。
 - 代码、工作流与技能文档采用 **[MIT License](LICENSE)** 开源；引导脚本自动拉取的字体（`Noto Serif SC`、`霞鹜文楷 LXGW WenKai`、`马善政毛笔 Ma Shan Zheng`）均遵循 **SIL Open Font License 1.1**。
